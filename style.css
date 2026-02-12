@@ -1,0 +1,214 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #fff5f7;
+  color: #444;
+}
+
+.section {
+  padding: 60px 20px;
+}
+
+.center {
+  text-align: center;
+}
+
+h1, h2 {
+  color: #d63384;
+}
+
+button {
+  margin-top: 20px;
+  padding: 14px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#ff8fab,#ff4d6d);
+  color: white;
+  cursor: pointer;
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.counter div {
+  background: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.counter span {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ff4d6d;
+}
+
+/*.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.photo-grid img {
+  width: 100%;
+  border-radius: 12px;
+}*/
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Контейнер */
+.flip-card {
+  perspective: 1000px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* Внутрішня частина */
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s;
+  transform-style: preserve-3d;
+}
+
+/* Переворот при натисканні */
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+
+/* Передня сторона */
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Лицьова частина */
+.flip-front {
+  background: linear-gradient(135deg, #ff8fab, #ff4d6d);
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 6px 15px rgba(255, 105, 135, 0.3);
+}
+
+/* Зворотня частина */
+.flip-back {
+  transform: rotateY(180deg);
+  overflow: hidden;
+}
+
+.flip-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+
+.options button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+.final {
+  background: #ffe3ec;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Падаючі сердечка */
+.heart {
+  position: absolute;
+  top: -10px;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/*вдячність блок*/
+.gratitude-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 20px 0;
+  scroll-behavior: smooth;
+}
+
+.gratitude-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.gratitude-container::-webkit-scrollbar-thumb {
+  background: #ff8fab;
+  border-radius: 4px;
+}
+
+.gratitude-card {
+  flex: 0 0 auto;
+  background: #fff0f5;
+  border: 2px solid #ff8fab;
+  border-radius: 18px;
+  padding: 50px;
+  min-width: 230px;
+  text-align: center;
+  font-size: 18px;
+  color: #d63384;
+  box-shadow: 0 4px 15px rgba(255, 140, 171, 0.25);
+  transition: transform 0.3s;
+  white-space: pre-line;
+}
+
+.gratitude-card:hover {
+  transform: scale(1.05);
+}
+
+/*стиль для роздільника*/
+.divider-container {
+  text-align: center;
+  margin: 50px 0;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ff8fab, transparent);
+  position: relative;
+}
+
+.divider-heart {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff5f7;
+  padding: 0 12px;
+  font-size: 20px;
+  color: #ff4d6d;
+}
